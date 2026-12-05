@@ -2,6 +2,8 @@
 
 本项目为非官方、非商业的 Blender 学习展示。车房页面及 Spa 页面保留原作者、来源及适用许可的署名，第三方素材继续适用各自条款。源码仓库的公开可见性不改变这些条款。
 
+[打开公开演示](https://glistening-mermaid-b3ea18.netlify.app/) · [直接进入 Spa 赛道](https://glistening-mermaid-b3ea18.netlify.app/spa)
+
 ## 构建和预览
 
 运行 `npm ci`、`npm run build` 和 `npm run preview`。构建目录为 `dist/`，车房入口是 `index.html`，Spa 入口是 `spa.html`。两条 Windows v02 影片、默认转播以及四条备用或演示影片以 HLS VOD 交付。
