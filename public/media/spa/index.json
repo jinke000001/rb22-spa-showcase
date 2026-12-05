@@ -1,0 +1,453 @@
+{
+  "fps": 24,
+  "presets": {
+    "scenario_1_single_flying_broadcast": [
+      "seg_lap_flying_main_bc",
+      "seg_lap_flying_finish_bc"
+    ],
+    "scenario_2_full_cross_speed_pit_return": [
+      "seg_garage_exit_to_merge",
+      "seg_outlap_merge_to_timing_normal_bc",
+      "seg_lap_normal_main_cont_to_n2f_bc",
+      "seg_trans_normal_to_flying",
+      "seg_lap_flying_post_trans_dr",
+      "seg_pit_stop_split_to_merge",
+      "seg_outlap_merge_to_split_normal_bc",
+      "seg_return_pitlane_approach",
+      "seg_return_garage_shutoff_push"
+    ],
+    "scenario_3_drone_flying_to_normal": [
+      "seg_lap_flying_main_to_f2n_dr",
+      "seg_trans_flying_to_normal",
+      "seg_lap_normal_post_trans_dr",
+      "seg_lap_normal_finish_dr"
+    ]
+  },
+  "segments": [
+    {
+      "id": "seg_garage_exit_to_merge",
+      "label": "车库18点火出场至出站并线",
+      "from": "garage_bay18",
+      "to": "pit_exit_merge",
+      "frames": 830,
+      "tyreIn": "original_soft_red",
+      "tyreOut": "original_soft_red",
+      "file": null
+    },
+    {
+      "id": "seg_outlap_merge_to_timing_normal_bc",
+      "label": "出站并线至计时线（正常圈·转播）",
+      "from": "pit_exit_merge",
+      "to": "timing_line",
+      "frames": 2756,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_outlap_merge_to_timing_normal_dr",
+      "label": "出站并线至计时线（正常圈·含无人机）",
+      "from": "pit_exit_merge",
+      "to": "timing_line",
+      "frames": 2756,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_flying_main_bc",
+      "label": "飞驰圈主段：计时线至进站分流（转播·通用）",
+      "from": "timing_line",
+      "to": "pit_entry_split",
+      "frames": 2327,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": "./media/spa/segments/seg_lap_flying_main_bc-hls/index.m3u8"
+    },
+    {
+      "id": "seg_lap_flying_main_dr",
+      "label": "飞驰圈主段：计时线至进站分流（含无人机·通用）",
+      "from": "timing_line",
+      "to": "pit_entry_split",
+      "frames": 2327,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_flying_main_to_f2n_bc",
+      "label": "飞驰圈主段：计时线至跨速入口（转播·接飞驰转正常）",
+      "from": "timing_line",
+      "to": "bus_stop_trans_entry",
+      "frames": 2336,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_flying_main_to_f2n_dr",
+      "label": "飞驰圈主段：计时线至跨速入口（含无人机·接飞驰转正常）",
+      "from": "timing_line",
+      "to": "bus_stop_trans_entry",
+      "frames": 2336,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_flying_finish_bc",
+      "label": "飞驰圈终段：进站分流冲过计时线（转播）",
+      "from": "pit_entry_split",
+      "to": "timing_line",
+      "frames": 186,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": "./media/spa/segments/seg_lap_flying_finish_bc-hls/index.m3u8"
+    },
+    {
+      "id": "seg_lap_flying_finish_dr",
+      "label": "飞驰圈终段：进站分流冲过计时线（含无人机共享转播终段）",
+      "from": "pit_entry_split",
+      "to": "timing_line",
+      "frames": 186,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_main_bc",
+      "label": "正常圈主段：计时线至进站分流（转播·通用首圈）",
+      "from": "timing_line",
+      "to": "pit_entry_split",
+      "frames": 2920,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_main_dr",
+      "label": "正常圈主段：计时线至进站分流（含无人机·通用首圈）",
+      "from": "timing_line",
+      "to": "pit_entry_split",
+      "frames": 2920,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_main_cont_bc",
+      "label": "正常圈主段：过线续接至进站分流（转播·防重复帧）",
+      "from": "timing_line",
+      "to": "pit_entry_split",
+      "frames": 2919,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_main_cont_dr",
+      "label": "正常圈主段：过线续接至进站分流（含无人机·防重复帧）",
+      "from": "timing_line",
+      "to": "pit_entry_split",
+      "frames": 2919,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_main_to_n2f_bc",
+      "label": "正常圈主段：计时线首圈至跨速入口（转播·接正常转飞驰）",
+      "from": "timing_line",
+      "to": "bus_stop_trans_entry",
+      "frames": 2930,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_main_to_n2f_dr",
+      "label": "正常圈主段：计时线首圈至跨速入口（含无人机·接正常转飞驰）",
+      "from": "timing_line",
+      "to": "bus_stop_trans_entry",
+      "frames": 2930,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_main_cont_to_n2f_bc",
+      "label": "正常圈主段：过线续接至跨速入口（转播·接正常转飞驰）",
+      "from": "timing_line",
+      "to": "bus_stop_trans_entry",
+      "frames": 2929,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_main_cont_to_n2f_dr",
+      "label": "正常圈主段：过线续接至跨速入口（含无人机·接正常转飞驰）",
+      "from": "timing_line",
+      "to": "bus_stop_trans_entry",
+      "frames": 2929,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_finish_bc",
+      "label": "正常圈终段：进站分流冲过计时线（转播）",
+      "from": "pit_entry_split",
+      "to": "timing_line",
+      "frames": 201,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_finish_dr",
+      "label": "正常圈终段：进站分流冲过计时线（含无人机共享转播终段）",
+      "from": "pit_entry_split",
+      "to": "timing_line",
+      "frames": 201,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_trans_normal_to_flying",
+      "label": "速度过渡：正常圈接飞驰圈（过计时线至 La Source 出弯）",
+      "from": "bus_stop_trans_entry",
+      "to": "post_lasource_handoff",
+      "frames": 343,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_flying_post_trans_bc",
+      "label": "飞驰圈续段：La Source 出弯至进站分流（转播）",
+      "from": "post_lasource_handoff",
+      "to": "pit_entry_split",
+      "frames": 2174,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_flying_post_trans_dr",
+      "label": "飞驰圈续段：La Source 出弯至进站分流（含无人机）",
+      "from": "post_lasource_handoff",
+      "to": "pit_entry_split",
+      "frames": 2174,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_flying_post_trans_to_f2n_bc",
+      "label": "飞驰圈续段：La Source 出弯至跨速入口（转播·接飞驰转正常）",
+      "from": "post_lasource_handoff",
+      "to": "bus_stop_trans_entry",
+      "frames": 2183,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_flying_post_trans_to_f2n_dr",
+      "label": "飞驰圈续段：La Source 出弯至跨速入口（含无人机·接飞驰转正常）",
+      "from": "post_lasource_handoff",
+      "to": "bus_stop_trans_entry",
+      "frames": 2183,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_trans_flying_to_normal",
+      "label": "速度过渡：飞驰圈接正常圈（过计时线至 La Source 出弯）",
+      "from": "bus_stop_trans_entry",
+      "to": "post_lasource_handoff",
+      "frames": 357,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_post_trans_bc",
+      "label": "正常圈续段：La Source 出弯至进站分流（转播）",
+      "from": "post_lasource_handoff",
+      "to": "pit_entry_split",
+      "frames": 2739,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_post_trans_dr",
+      "label": "正常圈续段：La Source 出弯至进站分流（含无人机）",
+      "from": "post_lasource_handoff",
+      "to": "pit_entry_split",
+      "frames": 2739,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_post_trans_to_n2f_bc",
+      "label": "正常圈续段：La Source 出弯至跨速入口（转播·接正常转飞驰）",
+      "from": "post_lasource_handoff",
+      "to": "bus_stop_trans_entry",
+      "frames": 2749,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_lap_normal_post_trans_to_n2f_dr",
+      "label": "正常圈续段：La Source 出弯至跨速入口（含无人机·接正常转飞驰）",
+      "from": "post_lasource_handoff",
+      "to": "bus_stop_trans_entry",
+      "frames": 2749,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_pit_stop_split_to_merge",
+      "label": "进站四轮快换与出站并线（S02 工位 18）",
+      "from": "pit_entry_split",
+      "to": "pit_exit_merge",
+      "frames": 1013,
+      "tyreIn": "original_soft_red",
+      "tyreOut": "s02_fitted_fresh_soft_red",
+      "file": null
+    },
+    {
+      "id": "seg_outlap_merge_to_split_normal_bc",
+      "label": "换胎后返回赛道至下一次进站分流（正常圈·转播）",
+      "from": "pit_exit_merge",
+      "to": "pit_entry_split",
+      "frames": 2555,
+      "tyreIn": "s02_fitted_fresh_soft_red",
+      "tyreOut": "s02_fitted_fresh_soft_red",
+      "file": null
+    },
+    {
+      "id": "seg_return_pitlane_approach",
+      "label": "回库入站通道：进站分流至车库18门前引道",
+      "from": "pit_entry_split",
+      "to": "bay18_door_approach",
+      "frames": 354,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    },
+    {
+      "id": "seg_return_garage_shutoff_push",
+      "label": "车库18门前停准、熄火与5人推入库位",
+      "from": "bay18_door_approach",
+      "to": "garage_bay18_parked",
+      "frames": 290,
+      "tyreIn": "any_fitted_soft_red",
+      "tyreOut": "same_as_entry",
+      "file": null
+    }
+  ],
+  "continuous": "./media/spa/flying-broadcast-revised-hls/index.m3u8",
+  "routeFilms": {
+    "scenario_2_full_cross_speed_pit_return": "./media/spa/windows-v02/full-pit-return-hls/index.m3u8",
+    "scenario_3_drone_flying_to_normal": "./media/spa/windows-v02/drone-flying-to-normal-hls/index.m3u8"
+  },
+  "visuals": {
+    "cover": "./media/spa/broadcast-cockpit.jpg",
+    "drone": "./media/spa/drone.jpg",
+    "pit": "./media/spa/pit.jpg"
+  },
+  "demos": [
+    {
+      "label": "代理车整圈",
+      "file": "./media/spa/demo-lap-hls/index.m3u8",
+      "frames": 2689
+    },
+    {
+      "label": "代理车进站",
+      "file": "./media/spa/demo-pit-hls/index.m3u8",
+      "frames": 1238
+    }
+  ],
+  "audio": [
+    {
+      "label": "车库点火",
+      "file": "./media/spa/sample_01_garage_ignition_exit.wav"
+    },
+    {
+      "label": "直道与换挡",
+      "file": "./media/spa/kemmel-lescombes-revised.wav"
+    },
+    {
+      "label": "Pouhon 稳挡",
+      "file": "./media/spa/pouhon-steady.wav"
+    },
+    {
+      "label": "进站四轮快换",
+      "file": "./media/spa/sample_03_s02_four_wheel_pitstop.wav"
+    },
+    {
+      "label": "熄火与推车回库",
+      "file": "./media/spa/sample_04_return_garage_shutoff_push.wav"
+    }
+  ],
+  "audioCredits": [
+    {
+      "title": "live formula 1 racing",
+      "author": "Geoff-Bremner-Audio (Geoff Bremner)",
+      "source": "https://freesound.org/people/Geoff-Bremner-Audio/sounds/752264/",
+      "license": "CC BY-NC 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "creditUrl": "https://linktr.ee/gbaudio",
+      "changes": "截取赛道掠过声并与引擎、拟音和环境声混合。"
+    },
+    {
+      "title": "Air Impact Wrench",
+      "author": "sevenbsb",
+      "source": "https://freesound.org/people/sevenbsb/sounds/349398/",
+      "license": "CC0 1.0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "实录经剪辑或处理后，与拟音及合成声混合。"
+    },
+    {
+      "title": "start_idle_off.wav",
+      "author": "LOVEBURD",
+      "source": "https://freesound.org/people/LOVEBURD/sounds/343389/",
+      "license": "CC0 1.0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "实录经剪辑或处理后，与拟音及合成声混合。"
+    },
+    {
+      "title": "F1 BR 06 Engine Starts.wav",
+      "author": "rfhache",
+      "source": "https://freesound.org/people/rfhache/sounds/44771/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "截取点火录音、处理电平并混入车库起动声。"
+    },
+    {
+      "title": "Import car revs on Chassis Dyno with Turbo.wav",
+      "author": "editboy23",
+      "source": "https://freesound.org/people/editboy23/sounds/496171/",
+      "license": "CC0 1.0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "实录经剪辑或处理后，与拟音及合成声混合。"
+    },
+    {
+      "title": "Hyundai Elantra Sport Idle Exhaust Loop Medium",
+      "author": "loganzsound",
+      "source": "https://freesound.org/people/loganzsound/sounds/874840/",
+      "license": "CC0 1.0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "实录经剪辑或处理后，与拟音及合成声混合。"
+    }
+  ]
+}

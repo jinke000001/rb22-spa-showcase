@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101319" />
+    <title>Spa 赛道 · RB22 单车位 P 房</title>
+  </head>
+  <body class="spa">
+    <header class="page-header">
+      <div class="page-width header-inner">
+        <a class="back-link" href="./index.html">返回车房</a>
+        <span class="header-brand">RB22 <span>·</span> SPA-FRANCORCHAMPS</span>
+        <a class="header-link" href="#spa-credits">素材与署名</a>
+      </div>
+    </header>
+    <main class="page-width">
+      <header class="page-title">
+        <div>
+          <p class="track-name">CIRCUIT DE SPA-FRANCORCHAMPS</p>
+          <h1>Spa 赛道</h1>
+        </div>
+        <p class="car-label">2026 <span>Oracle Red Bull Racing</span></p>
+      </header>
+      <div class="spa-grid">
+        <section class="watch" aria-label="赛道预览与播放器">
+          <div id="stage" class="stage">
+            <img id="stage-poster" alt="RB22 与斯帕赛道场景" hidden />
+            <video id="video-a" playsinline preload="none" aria-label="Spa 赛道片段" hidden></video>
+            <video id="video-b" playsinline preload="none" aria-label="Spa 赛道片段" hidden></video>
+            <div id="stage-caption" class="stage-caption">
+              <span>比利时 · 斯帕</span>
+              <strong>从计时线出发</strong>
+            </div>
+          </div>
+          <div class="watch-controls">
+            <div id="player-controls" class="player-controls" hidden>
+              <button id="play-toggle" type="button" class="spa-button primary">暂停</button>
+              <button id="replay" type="button" class="spa-button secondary">重播</button>
+              <button id="back-config" type="button" class="spa-button quiet">返回配置</button>
+              <span id="clock" class="clock"></span>
+              <progress id="progress" max="1" value="0" aria-label="播放进度"></progress>
+            </div>
+            <p id="player-status" class="player-status" role="status"></p>
+            <div id="demos" class="demos" hidden>
+              <span>无声代理车预览</span>
+              <div id="demo-actions"></div>
+            </div>
+          </div>
+        </section>
+        <aside id="config" class="config" aria-labelledby="config-title">
+          <div class="config-heading">
+            <h2 id="config-title">选择路线</h2>
+            <span id="route-duration" class="route-duration"></span>
+          </div>
+          <div id="presets" class="presets" role="group" aria-label="路线预设"></div>
+          <details id="custom" class="custom">
+            <summary>自定义路线</summary>
+            <form id="custom-form">
+              <label>出发位置
+                <select id="route-start">
+                  <option value="timing">计时线</option>
+                  <option value="garage">18 号车库</option>
+                </select>
+              </label>
+              <div id="custom-laps" class="custom-laps"></div>
+              <button id="add-lap" class="spa-button secondary" type="button">添加一圈</button>
+              <label>进站换胎 <select id="route-pit"></select></label>
+              <label class="check-label"><input id="route-return" type="checkbox" /> 进站回库并熄火</label>
+              <button class="spa-button secondary" type="submit">应用自定义路线</button>
+            </form>
+          </details>
+          <div class="route-summary">
+            <div class="summary-heading">
+              <h3>播放顺序</h3>
+              <span id="route-availability" class="availability"></span>
+            </div>
+            <ol id="route-segments" aria-label="片段播放顺序"></ol>
+            <p id="route-error" class="route-error" role="status"></p>
+          </div>
+          <button id="start" type="button" class="spa-button primary start" disabled>播放路线</button>
+        </aside>
+        <section class="audio-panel" aria-labelledby="audio-title">
+          <h2 id="audio-title">音频试听</h2>
+          <div id="audio-buttons" class="audio-buttons"></div>
+          <audio id="audio-sample" preload="none" controls hidden aria-label="Spa 音频试听"></audio>
+          <p id="audio-status" class="audio-status" role="status"></p>
+        </section>
+      </div>
+      <details id="spa-credits" class="spa-credits">
+        <summary>素材与署名</summary>
+        <p>声明：本页面为非官方、非商业性质的 Blender 学习与展示作品，与 Formula 1、Oracle Red Bull Racing、FIA、Circuit de Spa-Francorchamps 及相关赞助商无官方关联或背书。以下许可说明仅转述各上游来源页面所标示的许可条款，不代表对上游素材权属、商标或第三方权利的独立核验与授权。</p>
+        <p>赛道模型：<a href="https://sketchfab.com/3d-models/circuit-de-spa-francorchamps-2022-layout-ac681fbf548144498c130c3aa0adeb54" target="_blank" rel="noopener noreferrer">Circuit de Spa-Francorchamps 2022 layout</a>，作者 Dave Love SketchFab（@Tyler_Dave），采用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 许可。本项目对原模型进行了本地修改：调整了路面与材质表现、衔接并整合了 18 号维修车库场景，并重新架设了赛事转播与无人机等机位镜头。</p>
+        <p>配声使用经剪辑与混音处理的实录、拟音和合成声，随镜头及动作混合；其中包含按作品页标注仅限非商业使用的实录（含 Freesound <code>/752264</code> 实录，按录制页适用 <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>）。</p>
+        <ul id="audio-credits"></ul>
+        <p><a href="./index.html">车房与赛车素材署名入口</a></p>
+      </details>
+    </main>
+    <script type="module" src="/src/spa.ts"></script>
+  </body>
+</html>

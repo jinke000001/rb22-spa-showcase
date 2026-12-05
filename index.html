@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>RB22 单车位 P 房 · 可交互拆装展示</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport" role="region" aria-label="RB22 三维维修车房视口"></div>
+
+      <!-- Top-left lightweight brand + progressive load & FPS pill -->
+      <div id="top-bar">
+        <div class="brand-chip">
+          <span class="brand-dot"></span>
+          <span>RB22 · 2026 单车位 P 房</span>
+        </div>
+        <div id="status-pill" class="status-pill" aria-live="polite">准备加载…</div>
+        <div id="perf-pill" class="perf-pill" hidden></div>
+      </div>
+
+      <!-- Top-right quick controls -->
+      <div id="top-actions">
+        <a class="chip-btn spa-entry" href="./spa.html">Spa 赛道</a>
+        <button id="btn-credits" class="chip-btn" type="button">素材与署名</button>
+        <button id="hud-toggle" class="chip-btn" type="button" aria-expanded="true" aria-controls="hud">收起面板</button>
+      </div>
+
+      <!-- Main Chinese interactive control panel (side rail on desktop, bottom drawer on mobile) -->
+      <aside id="hud" aria-label="RB22 拆装控制面板">
+        <div class="drawer-handle" aria-hidden="true"><span></span></div>
+
+        <section class="card" id="selection-card">
+          <div class="sel-header">
+            <div>
+              <div class="card-title">当前选中零件</div>
+              <div id="sel-name" class="sel-name">未选中零件</div>
+              <div id="sel-status" class="sel-status">点击四轮或鼻锥前翼，或按 1–5 选中</div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button id="btn-toggle" class="btn primary" type="button" disabled>拆下 / 装回</button>
+            <button id="btn-reset" class="btn secondary" type="button" title="快捷键 R">全部装回</button>
+          </div>
+        </section>
+
+        <section class="card" id="part-list-card">
+          <div class="card-title-row">
+            <span class="card-title">零件列表（车手视角）</span>
+            <button id="btn-remove-all" class="link-btn" type="button">全部拆下</button>
+          </div>
+          <div id="part-buttons" class="part-buttons"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">视角与工位控制</div>
+          <div class="view-grid">
+            <button class="btn ghost" type="button" data-view="hero" title="快捷键 V">回到主视角</button>
+            <button class="btn ghost" type="button" data-view="entrance">入口低机位</button>
+            <button class="btn ghost" type="button" data-view="equipment">工作台特写</button>
+            <button class="btn ghost" type="button" data-view="top">俯视总览</button>
+          </div>
+          <div class="action-row" style="margin-top: 8px">
+            <button id="btn-crew" class="btn ghost" type="button" aria-pressed="false" title="快捷键 H">隐藏人员查看结构</button>
+          </div>
+          <p class="hint-line">单指/左键拖动环绕，双指/滚轮缩放；Enter 拆装，R 全部装回，H 隐藏人员。</p>
+        </section>
+      </aside>
+
+      <!-- Loading & retry overlay -->
+      <div id="loading-overlay" role="dialog" aria-modal="true" aria-label="加载进度">
+        <div class="loader-box">
+          <div class="loader-badge">RB22 PIT GARAGE</div>
+          <div id="loader-title" class="loader-title">正在加载车房与 RB22 主体…</div>
+          <div class="loader-bar"><div id="loader-fill"></div></div>
+          <div id="loader-text" class="loader-text">0%</div>
+          <button id="btn-retry" class="btn primary" type="button" hidden style="margin-top: 12px; width: 100%">重新加载</button>
+        </div>
+      </div>
+
+      <!-- Graceful static fallback when WebGL is unavailable -->
+      <main id="fallback-view" hidden>
+        <div class="fallback-container">
+          <header class="fallback-header">
+            <div class="loader-badge">静态降级展示</div>
+            <h1>RB22 单车位 P 房（当前浏览器缺少 WebGL 图形能力）</h1>
+            <p>检测到当前环境无法创建 WebGL 3D 上下文，为您展示已验收的三张 P05 原版成片。若需体验实时环绕与点击拆装，请在支持 WebGL 的 Chrome、Edge 或 Safari 中打开。</p>
+            <a class="chip-btn spa-entry" href="./spa.html">Spa 赛道</a>
+            <button id="btn-fallback-credits" class="btn secondary" type="button" style="max-width: 180px">查看素材与署名</button>
+          </header>
+          <div class="fallback-grid">
+            <figure>
+              <img src="./fallback/hero.jpg" alt="RB22 单车位 P 房总览主图" />
+              <figcaption>总览主视角（Cam_Hero）· 完整车位底座与 RB22 涂装</figcaption>
+            </figure>
+            <figure>
+              <img src="./fallback/entrance.jpg" alt="RB22 入口低机位视图" />
+              <figcaption>入口低机位（Cam_Entrance）· 车鼻前翼与两侧工作通道</figcaption>
+            </figure>
+            <figure>
+              <img src="./fallback/equipment.jpg" alt="RB22 左侧维修工作台特写" />
+              <figcaption>设备特写（Cam_Equipment）· 拉丝工作台、工具柜与双遥测屏</figcaption>
+            </figure>
+          </div>
+        </div>
+      </main>
+
+      <!-- Credits & Licenses Modal -->
+      <div id="credits-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="credits-title">
+        <div class="modal-card">
+          <header class="modal-header">
+            <div>
+              <div class="loader-badge">LICENSES &amp; ATTRIBUTION</div>
+              <h2 id="credits-title">素材与署名</h2>
+            </div>
+            <button id="btn-credits-close" class="chip-btn" type="button" aria-label="关闭素材与署名">关闭</button>
+          </header>
+          <div id="credits-body" class="modal-body"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
